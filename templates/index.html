@@ -1,0 +1,364 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sad girls times — грустная школа экономики</title>
+  <meta name="description" content="Грустная школа экономики: зиновая платформа, заявки, стена жалоб, мини-игры и комьюнити-посты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div id="custom-cursor"></div>
+  <div class="noise-overlay"></div>
+  <div class="modal-overlay-blur"></div>
+
+  <nav style="position: fixed; top: 15px; left: 15px; right: 15px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.97); border: 2px solid #000; padding: 10px 24px; border-radius: 4px; box-shadow: 3px 3px 0 #000; font-family: var(--font-sans); text-transform: lowercase;">
+    <div style="font-weight: 900; font-size: 20px; letter-spacing: -1px; color: var(--ink-black);">
+      <a href="{% url 'index' %}" style="cursor: none;">sad girls times.</a>
+    </div>
+    <div style="display: flex; gap: 20px; font-weight: bold;">
+      <a href="#site-index" style="cursor: none; color: #444;">оглавление</a>
+      <a href="#about" style="cursor: none; color: #444;">о школе</a>
+      <a href="#faculties" style="cursor: none; color: #444;">направления</a>
+      <a href="#books-game" style="cursor: none; color: #444;">библиотека</a>
+      <a href="#complaints" style="cursor: none; color: #444;">жалобы</a>
+      <a href="#community" style="cursor: none; color: #444;">комьюнити</a>
+    </div>
+    <div style="display: flex; gap: 15px; align-items: center; font-size: 13px;">
+      <a href="/admin/" style="cursor: none; font-weight: bold; background: #FFF59D; padding: 4px 10px; border: 1.5px solid #000; border-radius: 3px; box-shadow: 1.5px 1.5px 0 #000;">админка</a>
+    </div>
+  </nav>
+
+  <header id="index" class="hero-concrete">
+    <div class="announcement-banner">
+      открыт прием на 2026 год
+      <a href="#" onclick="openWin98Modal('apply-modal'); return false;" style="cursor: none;">отправить заявку &rarr;</a>
+    </div>
+
+    <h1 class="zine-title">
+      грустная школа<br>
+      <span class="italic-serif">экономики.</span>
+    </h1>
+
+    <p class="zine-subtitle">
+      площадка для творческого осмысления грусти: литературный зин, радио, галерея и маленькая стена честных жалоб.
+    </p>
+
+    <nav id="site-index" class="site-index-panel" aria-label="оглавление сайта">
+      <h2 class="site-index-title">index.txt — оглавление</h2>
+      <ol class="site-index-list">
+        <li><a href="#about">01. о школе</a></li>
+        <li><a href="#faculties">02. направления</a></li>
+        <li><a href="#books-game">03. библиотека</a></li>
+        <li><a href="#complaints">04. стена жалоб</a></li>
+        <li><a href="#community">05. комьюнити</a></li>
+      </ol>
+    </nav>
+
+    <div style="display: flex; gap: 20px; z-index: 10;">
+      <a href="#about" class="retro-btn" style="cursor: none; background-color: var(--accent-yellow); font-size: 16px; padding: 12px 28px;">войти в класс &darr;</a>
+      <button class="retro-btn" onclick="openWin98Modal('apply-modal')" style="cursor: none; background-color: white; font-size: 16px; padding: 12px 28px;">подать документы</button>
+    </div>
+
+    <div class="hero-workspace">
+      <div class="drag-item folder-sticker">
+        <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        <span>radio.mp4</span>
+      </div>
+      <div class="drag-item folder-sticker">
+        <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        <span>gallery.pdf</span>
+      </div>
+      <div class="drag-item folder-sticker">
+        <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        <span>litzin.txt</span>
+      </div>
+      <div class="drag-item vintage-photo-sticker">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400" alt="vintage student portrait">
+      </div>
+      <div class="drag-item star-sticker"></div>
+      <div class="drag-item tape-sticker" style="top: 20%; left: 75%;"></div>
+      <div class="drag-item tape-sticker" style="top: 60%; left: 5%;"></div>
+    </div>
+  </header>
+
+  <section id="about" class="notebook-sheet">
+    <div class="container">
+      <h2 class="manifesto-heading">
+        мы учим искусству быть<br>
+        <span class="italic">непродуктивными</span> в эпоху<br>
+        позднего капитализма.
+      </h2>
+
+      <div class="manifesto-grid">
+        <div class="manifesto-text">
+          <p>
+            грустная школа экономики — это <span class="marker-highlight">исследовательская лаборатория</span> и арт-сообщество, где тоска, меланхолия и выгорание изучаются как язык современного творчества.
+          </p>
+          <p>
+            мы считаем, что постоянная гонка за эффективностью разрушает личность. наш манифест — это <span class="marker-highlight">право на грусть</span>, медленность и искусство без коммерческого давления.
+          </p>
+          <p>
+            через литературу, аудио, визуальные практики и зины мы собираем архив человеческой уязвимости.
+          </p>
+        </div>
+        <div class="notebook-collage">
+          <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&q=80&w=400" alt="Converse sneaker sticker" class="collage-item collage-converse">
+          <svg viewBox="0 0 100 20" class="collage-item collage-pencil" style="width: 140px; height: 30px;">
+            <path d="M 0,10 L 10,5 L 90,5 L 95,10 L 90,15 L 10,15 Z" fill="#FFEB3B" stroke="#000" stroke-width="1.5"/>
+            <path d="M 90,5 L 95,10 L 90,15 Z" fill="#FFD54F" stroke="#000" stroke-width="1.5"/>
+            <path d="M 95,10 L 100,10" stroke="#000" stroke-width="2"/>
+            <circle cx="5" cy="10" r="3" fill="#FF8A80"/>
+          </svg>
+          <svg viewBox="0 0 100 100" class="collage-item collage-coffee-stain">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#795548" stroke-width="3" stroke-dasharray="100,20,5,10,35,45"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="faculties" class="programs-section">
+        <h2 style="font-family: var(--font-serif); font-size: 38px; font-weight: 800; color: var(--ink-black); margin-bottom: 12px; text-transform: lowercase;">направления обучения:</h2>
+        <p style="color: #666; font-size: 16px; text-transform: lowercase; margin-bottom: 30px;">выбери свой факультет грусти</p>
+
+        <div class="programs-grid">
+          <div class="program-card">
+            <div class="program-icon-wrapper">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            </div>
+            <h3>креативное письмо</h3>
+            <p>литературный зин, эссе, автофикшн и поэзия. превращаем личные переживания в тексты.</p>
+            <button class="retro-btn" onclick="openWin98Modal('apply-modal')" style="cursor: none;">подать заявку</button>
+          </div>
+
+          <div class="program-card">
+            <div class="program-icon-wrapper">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+            </div>
+            <h3>rap studies</h3>
+            <p>лоу-фай хип-хоп, грустный рэп и эстетика спальных районов. пишем тексты и собираем плейлисты тоски.</p>
+            <button class="retro-btn" onclick="openWin98Modal('apply-modal')" style="cursor: none;">подать заявку</button>
+          </div>
+
+          <div class="program-card">
+            <div class="program-icon-wrapper">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82zM7 7h.01"/></svg>
+            </div>
+            <h3>школа дизайна</h3>
+            <p>визуальная поэзия, видео-арт, коллаж и веб-брутализм. переносим тактильность бумаги в цифровую среду.</p>
+            <button class="retro-btn" onclick="openWin98Modal('apply-modal')" style="cursor: none;">подать заявку</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="books-game" class="game-steal-books">
+        <div class="bag-container">
+          <h4 style="font-family: var(--font-serif); font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 15px;">моя сумка</h4>
+          <div class="bag-graphic-wrapper">
+            <img src="{% static 'images/vintage_bag.svg' %}" alt="сумка" width="100%" height="100%">
+            <div id="stolen-count" class="stolen-counter-badge">0</div>
+          </div>
+          <p style="font-size: 12px; color: #666; margin-top: 15px; text-align: center;">книги можно сложить в сумку</p>
+        </div>
+
+        <div class="books-pile">
+          <div class="book-card-drag" style="background-color: #37474F; cursor: grab;"><div class="book-title">surveillance capitalism</div><div class="book-author">s. zuboff</div></div>
+          <div class="book-card-drag" style="background-color: #5D4037; cursor: grab;"><div class="book-title">debt: the first 5000 years</div><div class="book-author">d. graeber</div></div>
+          <div class="book-card-drag" style="background-color: #C2185B; cursor: grab;"><div class="book-title">convenience store woman</div><div class="book-author">s. murata</div></div>
+          <div class="book-card-drag" style="background-color: #303F9F; cursor: grab;"><div class="book-title">my year of rest</div><div class="book-author">o. moshfegh</div></div>
+          <div class="book-card-drag" style="background-color: #00796B; cursor: grab;"><div class="book-title">bread and freedom</div><div class="book-author">n. ginzburg</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-serif); font-size: 28px; font-weight: 800; margin-bottom: 12px; margin-left: 120px;">собери мелочь со стола:</h3>
+      <p style="color: #666; font-size: 15px; margin-left: 120px; margin-bottom: 25px;">сложи рублевые монеты в розовый кошелек</p>
+      <div class="game-coin-purse" style="margin-left: 120px;">
+        <div class="coin-collected-banner">монет в кошельке: <span id="coin-collected-count" style="font-weight: 900; color: #FF4081;">0</span></div>
+        <div class="purse-drop-zone">
+          <img src="{% static 'images/kitty_purse.svg' %}" alt="кошелек" width="100%" height="100%">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background-color: #000; padding: 120px 0; color: white;">
+    <div class="container">
+      <h2 style="font-family: var(--font-serif); font-size: clamp(30px, 5vw, 50px); font-weight: 800; text-align: center; margin-bottom: 12px; text-transform: lowercase;">галерея школы дизайна:</h2>
+      <p style="text-align: center; opacity: 0.5; font-size: 15px; margin-bottom: 60px; text-transform: lowercase;">работы и инсталляции студентов</p>
+      <div class="art-slider-wrapper" style="display: flex; gap: 30px; overflow-x: auto; padding: 20px 0; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.3) transparent;">
+        <div style="flex: 0 0 350px; background: #111; border: 1px solid #333; padding: 15px; border-radius: 4px;">
+          <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&q=80&w=400" alt="installation 1" style="width: 100%; height: 240px; object-fit: cover; border-radius: 2px;">
+          <h4 style="font-family: var(--font-serif); font-size: 18px; margin-top: 15px; text-transform: lowercase;">"моя невыглаженная кровать"</h4>
+          <p style="font-size: 13px; opacity: 0.6; margin-top: 6px; text-transform: lowercase;">инсталляция о нежелании вставать по утрам</p>
+        </div>
+        <div style="flex: 0 0 350px; background: #111; border: 1px solid #333; padding: 15px; border-radius: 4px;">
+          <img src="https://images.unsplash.com/photo-1547891654-e66ed7edd96c?auto=format&fit=crop&q=80&w=400" alt="installation 2" style="width: 100%; height: 240px; object-fit: cover; border-radius: 2px;">
+          <h4 style="font-family: var(--font-serif); font-size: 18px; margin-top: 15px; text-transform: lowercase;">"выпитый латте"</h4>
+          <p style="font-size: 13px; opacity: 0.6; margin-top: 6px; text-transform: lowercase;">исследование пустых следов на обоях</p>
+        </div>
+        <div style="flex: 0 0 350px; background: #111; border: 1px solid #333; padding: 15px; border-radius: 4px;">
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=400" alt="installation 3" style="width: 100%; height: 240px; object-fit: cover; border-radius: 2px;">
+          <h4 style="font-family: var(--font-serif); font-size: 18px; margin-top: 15px; text-transform: lowercase;">"выгорание в пикселях"</h4>
+          <p style="font-size: 13px; opacity: 0.6; margin-top: 6px; text-transform: lowercase;">веб-арт проект о цифровой усталости</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="complaints" class="grievances-section">
+    <div class="graffiti-doodle-1">sad girls times</div>
+    <div class="graffiti-doodle-2">учиться безумно тоскливо...</div>
+    <div class="container">
+      <h2 class="grievance-wall-title">стена жалоб студентов</h2>
+      <p class="grievance-wall-subtitle">оставь записку, а администратор опубликует ее после проверки</p>
+
+      <div id="wall-board" class="wall-board">
+        {% for grievance in grievances %}
+          <div class="grievance-sticker" style="background-color: {{ grievance.sticker_color }};">
+            <div class="sticker-text">{{ grievance.text }}</div>
+            <div class="sticker-author">— {{ grievance.author }}</div>
+          </div>
+        {% empty %}
+          <div class="grievance-chat-bubble" style="top: 10%; left: 15%; transform: rotate(-5deg);">
+            я устала притворяться продуктивной 24/7...
+          </div>
+          <div class="grievance-chat-bubble" style="top: 40%; right: 20%; transform: rotate(4deg);">
+            почему чашка кофе стоит дороже, чем мое эссе о ниче?
+          </div>
+        {% endfor %}
+      </div>
+
+      <button class="retro-btn" onclick="openWin98Modal('grievance-modal')" style="margin: 0 auto; display: flex; font-size: 16px; padding: 12px 28px; background-color: var(--accent-pink); color: white; cursor: none;">
+        оставить жалобу на стене
+      </button>
+    </div>
+  </section>
+
+  <section id="community" style="background-color: #F0EDE6; padding: 100px 0; border-top: 2px dashed #000;">
+    <div class="container">
+      <h2 style="font-family: var(--font-serif); font-size: 38px; font-weight: 800; text-align: center; color: var(--ink-black); margin-bottom: 12px; text-transform: lowercase;">посты нашего комьюнити</h2>
+      <p style="text-align: center; color: #666; font-size: 15px; margin-bottom: 60px; text-transform: lowercase;">администратор публикует материалы через Django admin</p>
+
+      {% if posts %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px;">
+          {% for post in posts %}
+            <div style="background-color: #FFFFF0; border: 1.5px solid #D7CCC8; padding: 30px 24px; position: relative; box-shadow: 2px 4px 10px rgba(0,0,0,0.06); transform: rotate({% cycle '-2' '2' '-1' '3' %}deg);">
+              <div class="tape-sticker" style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-4deg); width: 80px; height: 18px; z-index: 10;"></div>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-blue); font-weight: bold; text-transform: lowercase;">автор: @{{ post.author.username }}</span>
+              <h3 style="font-family: var(--font-serif); font-size: 20px; font-weight: 800; margin-top: 10px; margin-bottom: 12px; color: var(--ink-black); text-transform: lowercase;">{{ post.title }}</h3>
+              <p style="font-size: 14px; color: #4E342E; line-height: 1.5; text-transform: lowercase;">{{ post.content }}</p>
+              <div style="margin-top: 20px; text-align: right; font-size: 10px; color: #999; font-family: var(--font-mono);">
+                {{ post.created_at|date:"d.m.Y H:i" }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; color: #888; font-family: var(--font-mono); font-size: 15px;">
+          пока постов нет. добавь первый пост в админке.
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <div id="apply-modal" class="retro-window-modal">
+    <div class="retro-window-header">
+      <div class="retro-window-title">приемная комиссия — подача заявки</div>
+      <div class="retro-window-close">x</div>
+    </div>
+    <div class="retro-window-body">
+      <form id="application-form">
+        {% csrf_token %}
+        <div class="retro-form-group">
+          <label>имя / псевдоним *</label>
+          <input type="text" name="name" class="retro-input" placeholder="как тебя называть" required>
+        </div>
+        <div class="retro-form-group">
+          <label>электронная почта *</label>
+          <input type="email" name="email" class="retro-input" placeholder="your@email.com" required>
+        </div>
+        <div class="retro-form-group">
+          <label>направление *</label>
+          <select name="faculty" class="retro-input" style="height: 38px; cursor: none;" required>
+            <option value="writing">креативное письмо</option>
+            <option value="rap">rap studies</option>
+            <option value="design">школа дизайна</option>
+          </select>
+        </div>
+        <div class="retro-form-group">
+          <label>ссылка на портфолио</label>
+          <input type="url" name="portfolio_link" class="retro-input" placeholder="soundcloud, behance, drive, etc.">
+        </div>
+        <div class="retro-form-group">
+          <label>почему ты хочешь учиться грустить? *</label>
+          <textarea name="essay" class="retro-input" rows="4" placeholder="расскажи о своем выгорании или тоске..." required style="resize: none;"></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="win98-btn close-win-btn">отмена</button>
+          <button type="submit" class="win98-btn">отправить заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="grievance-modal" class="retro-window-modal">
+    <div class="retro-window-header">
+      <div class="retro-window-title">высказать жалобу на стене</div>
+      <div class="retro-window-close">x</div>
+    </div>
+    <div class="retro-window-body">
+      <form id="grievance-form">
+        {% csrf_token %}
+        <div class="retro-form-group">
+          <label>твое имя / псевдоним</label>
+          <input type="text" name="author" class="retro-input" placeholder="анонимно">
+        </div>
+        <div class="retro-form-group">
+          <label>жалоба, грусть или усталость (до 500 символов) *</label>
+          <textarea name="text" class="retro-input" rows="5" maxlength="500" placeholder="напиши то, что накипело..." required style="resize: none;"></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="win98-btn close-win-btn">отмена</button>
+          <button type="submit" class="win98-btn">отправить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="success-modal" class="retro-window-modal" style="max-width: 320px;">
+    <div class="retro-window-header">
+      <div class="retro-window-title">диалоговое окно</div>
+      <div class="retro-window-close">x</div>
+    </div>
+    <div class="retro-window-body retro-success-card">
+      <h3 style="color: #008000;">готово!</h3>
+      <p id="success-message-text">данные успешно отправлены.</p>
+      <button class="win98-btn close-win-btn" style="width: 80px;">ок</button>
+    </div>
+  </div>
+
+  <footer class="footer-slate">
+    <div class="container">
+      <h3 class="footer-wave-title">sad girls times.</h3>
+      <div class="footer-slate-grid">
+        <div class="footer-col"><h4>ресурсы</h4><ul><li><a href="#" style="cursor: none;">литзин</a></li><li><a href="#" style="cursor: none;">радио выпуск</a></li><li><a href="#" style="cursor: none;">галерея</a></li></ul></div>
+        <div class="footer-col"><h4>исследования</h4><ul><li><a href="#" style="cursor: none;">грустная экономика</a></li><li><a href="#" style="cursor: none;">капитализм тоски</a></li><li><a href="#" style="cursor: none;">архивы манифестов</a></li></ul></div>
+        <div class="footer-col"><h4>поддержка</h4><ul><li><a href="#" style="cursor: none;">boosty</a></li><li><a href="#" style="cursor: none;">донат</a></li><li><a href="#" style="cursor: none;">мерч школы</a></li></ul></div>
+        <div class="footer-col"><h4>соцсети</h4><ul><li><a href="#" style="cursor: none;">telegram канал</a></li><li><a href="#" style="cursor: none;">youtube плейлист</a></li><li><a href="#" style="cursor: none;">instagram</a></li></ul></div>
+      </div>
+      <div class="footer-slate-bottom">
+        <div>&copy; 2026. площадка для творческого осмысления грусти.</div>
+        <div>управление сайтом через Django admin.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/cursor.js' %}"></script>
+  <script src="{% static 'js/drag.js' %}"></script>
+  <script src="{% static 'js/games.js' %}"></script>
+  <script src="{% static 'js/grievances.js' %}"></script>
+</body>
+</html>

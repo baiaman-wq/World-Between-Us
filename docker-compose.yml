@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: world-between-us:latest
+    container_name: world_between_us
+    ports:
+      # Use 8080 outside to avoid conflicts with other local Django projects on 8000.
+      - "8080:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=local-dev-secret-change-on-hosting
+      - ALLOWED_HOSTS=127.0.0.1,localhost
+      - DATABASE_PATH=/data/db.sqlite3
+      - PUBLIC_GRIEVANCES_AUTO_APPROVE=True
+    volumes:
+      # Persist SQLite data outside the container.
+      - ./data:/data

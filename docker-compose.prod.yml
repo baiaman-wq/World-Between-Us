@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    image: world-between-us:latest
+    container_name: world_between_us
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=replace-this-with-a-long-random-secret
+      - ALLOWED_HOSTS=example.kg,www.example.kg
+      - CSRF_TRUSTED_ORIGINS=https://example.kg,https://www.example.kg
+      - DATABASE_PATH=/data/db.sqlite3
+      - PUBLIC_GRIEVANCES_AUTO_APPROVE=False
+      - SECURE_SSL_REDIRECT=True
+      - SESSION_COOKIE_SECURE=True
+      - CSRF_COOKIE_SECURE=True
+    volumes:
+      - ./data:/data
